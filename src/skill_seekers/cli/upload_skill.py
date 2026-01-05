@@ -124,6 +124,11 @@ Setup:
   OpenAI:
     export OPENAI_API_KEY=sk-proj-...
 
+  OpenAI Compatible (custom API):
+    export OPENAI_API_KEY=your-api-key
+    export OPENAI_BASE_URL=https://your-api.com/v1
+    export OPENAI_MODEL=gpt-4o
+
 Examples:
   # Upload to Claude (default)
   skill-seekers upload output/react.zip
@@ -133,6 +138,9 @@ Examples:
 
   # Upload to OpenAI
   skill-seekers upload output/react-openai.zip --target openai
+
+  # Upload to OpenAI Compatible API
+  skill-seekers upload output/react-openai-compatible.zip --target openai-compatible
 
   # Upload with explicit API key
   skill-seekers upload output/react.zip --api-key sk-ant-...
@@ -146,7 +154,7 @@ Examples:
 
     parser.add_argument(
         '--target',
-        choices=['claude', 'gemini', 'openai'],
+        choices=['claude', 'gemini', 'openai', 'openai-compatible'],
         default='claude',
         help='Target LLM platform (default: claude)'
     )

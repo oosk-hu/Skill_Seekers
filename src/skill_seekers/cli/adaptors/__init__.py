@@ -31,6 +31,11 @@ try:
 except ImportError:
     MarkdownAdaptor = None
 
+try:
+    from .openai_compatible import OpenAICompatibleAdaptor
+except ImportError:
+    OpenAICompatibleAdaptor = None
+
 
 # Registry of available adaptors
 ADAPTORS: Dict[str, Type[SkillAdaptor]] = {}
@@ -44,6 +49,8 @@ if OpenAIAdaptor:
     ADAPTORS['openai'] = OpenAIAdaptor
 if MarkdownAdaptor:
     ADAPTORS['markdown'] = MarkdownAdaptor
+if OpenAICompatibleAdaptor:
+    ADAPTORS['openai-compatible'] = OpenAICompatibleAdaptor
 
 
 def get_adaptor(platform: str, config: dict = None) -> SkillAdaptor:

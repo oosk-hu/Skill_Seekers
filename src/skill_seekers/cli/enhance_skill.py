@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """
-SKILL.md Enhancement Script
+SKILL.md Enhancement Script (API Mode)
 Uses platform AI APIs to improve SKILL.md by analyzing reference documentation.
 
 Usage:
     # Claude (default)
-    skill-seekers enhance output/react/
-    skill-seekers enhance output/react/ --api-key sk-ant-...
+    skill-seekers-enhance-api output/react/
+    skill-seekers-enhance-api output/react/ --api-key sk-ant-...
 
     # Gemini
-    skill-seekers enhance output/react/ --target gemini --api-key AIzaSy...
+    skill-seekers-enhance-api output/react/ --target gemini --api-key AIzaSy...
 
     # OpenAI
-    skill-seekers enhance output/react/ --target openai --api-key sk-proj-...
+    skill-seekers-enhance-api output/react/ --target openai --api-key sk-proj-...
+
+    # OpenAI Compatible (custom API)
+    export OPENAI_API_KEY=your-key
+    export OPENAI_BASE_URL=https://your-api.com/v1
+    export OPENAI_MODEL=gpt-4o
+    skill-seekers-enhance-api output/react/ --target openai-compatible
 """
 
 import os
@@ -27,16 +33,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from skill_seekers.cli.constants import API_CONTENT_LIMIT, API_PREVIEW_LIMIT
 from skill_seekers.cli.utils import read_reference_files
 
-try:
-    import anthropic
-except ImportError:
-    print("❌ Error: anthropic package not installed")
-    print("Install with: pip3 install anthropic")
-    sys.exit(1)
-
 
 class SkillEnhancer:
     def __init__(self, skill_dir, api_key=None):
+        try:
+            import anthropic
+        except ImportError:
+            print("❌ Error: anthropic package not installed")
+            print("Install with: pip3 install anthropic")
+            sys.exit(1)
+
         self.skill_dir = Path(skill_dir)
         self.references_dir = self.skill_dir / "references"
         self.skill_md_path = self.skill_dir / "SKILL.md"
@@ -227,21 +233,27 @@ def main():
 Examples:
   # Claude (default)
   export ANTHROPIC_API_KEY=sk-ant-...
-  skill-seekers enhance output/react/
+  skill-seekers-enhance-api output/react/
 
   # Gemini
   export GOOGLE_API_KEY=AIzaSy...
-  skill-seekers enhance output/react/ --target gemini
+  skill-seekers-enhance-api output/react/ --target gemini
 
   # OpenAI
   export OPENAI_API_KEY=sk-proj-...
-  skill-seekers enhance output/react/ --target openai
+  skill-seekers-enhance-api output/react/ --target openai
+
+  # OpenAI Compatible (custom API)
+  export OPENAI_API_KEY=your-api-key
+  export OPENAI_BASE_URL=https://your-api.com/v1
+  export OPENAI_MODEL=gpt-4o
+  skill-seekers-enhance-api output/react/ --target openai-compatible
 
   # With explicit API key
-  skill-seekers enhance output/react/ --api-key sk-ant-...
+  skill-seekers-enhance-api output/react/ --api-key sk-ant-...
 
   # Dry run
-  skill-seekers enhance output/godot/ --dry-run
+  skill-seekers-enhance-api output/godot/ --dry-run
 """
     )
 
@@ -250,7 +262,7 @@ Examples:
     parser.add_argument('--api-key', type=str,
                        help='Platform API key (or set environment variable)')
     parser.add_argument('--target',
-                       choices=['claude', 'gemini', 'openai'],
+                       choices=['claude', 'gemini', 'openai', 'openai-compatible'],
                        default='claude',
                        help='Target LLM platform (default: claude)')
     parser.add_argument('--dry-run', action='store_true',

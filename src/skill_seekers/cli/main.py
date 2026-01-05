@@ -13,6 +13,7 @@ Commands:
     pdf           Extract from PDF file
     unified       Multi-source scraping (docs + GitHub + PDF)
     enhance       AI-powered enhancement (local, no API key)
+    enhance-api   AI-powered enhancement (API, supports multiple platforms)
     package       Package skill into .zip file
     upload        Upload skill to Claude
     estimate      Estimate page count before scraping
@@ -132,6 +133,20 @@ For more information: https://github.com/yusufkaraaslan/Skill_Seekers
         description="Enhance SKILL.md using Claude Code (local)"
     )
     enhance_parser.add_argument("skill_directory", help="Skill directory path")
+
+    # === enhance-api subcommand ===
+    enhance_api_parser = subparsers.add_parser(
+        "enhance-api",
+        help="AI-powered enhancement (API, supports multiple platforms)",
+        description="Enhance SKILL.md using platform AI APIs (Claude, Gemini, OpenAI, OpenAI Compatible)"
+    )
+    enhance_api_parser.add_argument("skill_directory", help="Skill directory path")
+    enhance_api_parser.add_argument("--api-key", help="Platform API key")
+    enhance_api_parser.add_argument("--target",
+                              choices=['claude', 'gemini', 'openai', 'openai-compatible'],
+                              default='claude',
+                              help='Target LLM platform (default: claude)')
+    enhance_api_parser.add_argument("--dry-run", action="store_true", help="Dry run mode")
 
     # === package subcommand ===
     package_parser = subparsers.add_parser(
@@ -313,6 +328,17 @@ def main(argv: Optional[List[str]] = None) -> int:
             from skill_seekers.cli.enhance_skill_local import main as enhance_main
             sys.argv = ["enhance_skill_local.py", args.skill_directory]
             return enhance_main() or 0
+
+        elif args.command == "enhance-api":
+            from skill_seekers.cli.enhance_skill import main as enhance_api_main
+            sys.argv = ["enhance_skill.py", args.skill_directory]
+            if args.api_key:
+                sys.argv.extend(["--api-key", args.api_key])
+            if args.target != 'claude':
+                sys.argv.extend(["--target", args.target])
+            if args.dry_run:
+                sys.argv.append("--dry-run")
+            return enhance_api_main() or 0
 
         elif args.command == "package":
             from skill_seekers.cli.package_skill import main as package_main

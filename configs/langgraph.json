@@ -1,0 +1,36 @@
+{
+  "name": "langgraph",
+  "description": "LangGraph is a low-level orchestration framework for building stateful agents and multi-agent workflows. Use for building complex agent applications with durable execution, streaming, human-in-the-loop, and memory management capabilities.",
+  "base_url": "https://docs.langchain.com/oss/python/langgraph/",
+  "start_urls": [
+    "https://docs.langchain.com/oss/python/langgraph/overview",
+    "https://docs.langchain.com/oss/python/langgraph/install",
+    "https://docs.langchain.com/oss/python/langgraph/quickstart",
+    "https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph",
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "https://docs.langchain.com/oss/python/langgraph/durable-execution",
+    "https://docs.langchain.com/oss/python/langgraph/streaming",
+    "https://docs.langchain.com/oss/python/langgraph/pregel"
+  ],
+  "selectors": {
+    "main_content": "main article",
+    "title": "h1",
+    "code_blocks": "code"
+  },
+  "url_patterns": {
+    "include": ["/oss/python/langgraph"],
+    "exclude": ["/changelog", "/releases"]
+  },
+  "categories": {
+    "getting_started": ["install", "quickstart", "overview", "getting-started"],
+    "core_concepts": ["thinking-in-langgraph", "workflows-agents", "concepts"],
+    "persistence": ["persistence", "durable-execution", "memory"],
+    "streaming": ["streaming", "interrupts", "time-travel"],
+    "production": ["application-structure", "test", "studio", "deploy", "observability"],
+    "api": ["pregel", "graph-api", "functional-api", "runtime", "reference"],
+    "advanced": ["subgraphs", "local-server", "patterns"]
+  },
+  "rate_limit": 0.5,
+  "max_pages": 20
+}
